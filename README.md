@@ -1,30 +1,29 @@
-🌡️ Sistema Embebido de Confort Térmico con Arduino Mega
+# 🌡️ Sistema Embebido de Confort Térmico con Arduino Mega
 
 Este proyecto implementa un sistema embebido inteligente que monitorea y regula el confort térmico en un entorno cerrado, combinando lectura de sensores ambientales, autenticación por RFID y teclado, y control automático de ventilación.
 Su propósito es mantener condiciones agradables de temperatura y humedad, garantizando seguridad y eficiencia energética.
 
-El sistema utiliza un sensor DHT para obtener temperatura y humedad, un módulo RFID RC522 para identificar usuarios registrados, y un teclado matricial para autenticación por contraseña. Según las condiciones medidas, el sistema activa un ventilador y un servomotor, además de mostrar la información y alertas en una pantalla LCD. Se emplea una máquina de estados finita (FSM) para gestionar el flujo lógico del sistema.
+El sistema utiliza un sensor DHT para obtener temperatura y humedad, un módulo RFID RC522 para identificar usuarios registrados, y un teclado matricial para autenticación por contraseña. Según las condiciones medidas, el sistema activa un ventilador y un servomotor, además de mostrar información y alertas en una pantalla LCD.
+Se emplea una máquina de estados finita (FSM) para gestionar el flujo lógico del sistema.
 
-🚀 Objetivos
+## 🚀 Objetivos del Proyecto
 
-Medir temperatura y humedad en tiempo real.
+📏 Medir temperatura y humedad en tiempo real.
 
-Identificar usuarios mediante tarjeta RFID.
+🧾 Identificar usuarios mediante tarjeta RFID.
 
-Solicitar autenticación mediante contraseña.
+🔢 Solicitar autenticación mediante contraseña.
 
-Activar ventiladores y servomotores para regular el ambiente.
+💨 Activar ventiladores y servomotores para regular el ambiente.
 
-Mostrar información en pantalla LCD.
+🖥️ Mostrar información en pantalla LCD.
 
-Alertar visual y sonoramente ante condiciones fuera del rango.
+🔔 Alertar visual y sonoramente ante condiciones fuera del rango.
 
-Estructurar el sistema en una máquina de estados confiable y modular.
+⚙️ Implementar una FSM confiable y modular para la lógica del sistema.
 
-
-🔧 Componentes Principales
-
-Componente / Descripción
+## 🔧 Componentes Principales
+Componente /	Descripción
 
 🧠 Arduino Mega 2560	Microcontrolador principal
 
@@ -44,76 +43,74 @@ Componente / Descripción
 
 ⚙️ Servomotor	Control de flujo de aire
 
-🧠 Máquina de Estados (FSM)
+## 🧠 Máquina de Estados (FSM)
 
-El sistema se estructura en una máquina de estados finita que gestiona las distintas fases del control térmico:
+ El sistema se estructura en una máquina de estados finita que gestiona las distintas fases del control térmico:
 
-Inicio: Inicializa componentes y espera autenticación del usuario.
+🔹 Estados Principales
 
-Lectura: Obtiene temperatura y humedad del sensor DHT.
+🟢 Inicio: Inicializa componentes y espera autenticación del usuario.
 
-Verificación: Comprueba credenciales RFID y contraseña.
+🟡 Lectura: Obtiene temperatura y humedad del sensor DHT.
 
-ControlVentilador: Activa o desactiva el ventilador según los umbrales definidos.
+🟣 Verificación: Comprueba credenciales RFID y contraseña.
 
-Alerta: Emite señales visuales y sonoras en caso de error o exceso térmico.
+🔵 ControlVentilador: Activa o desactiva el ventilador según los umbrales definidos.
 
-Bloqueo: Estado de seguridad tras múltiples intentos fallidos.
+🔴 Alerta: Emite señales visuales y sonoras ante exceso térmico o error.
 
-🔐 Autenticación
+⚫ Bloqueo: Estado de seguridad tras múltiples intentos fallidos.
 
-RFID: cada usuario autorizado tiene una tarjeta asociada.
+## 🔐 Autenticación del Sistema
 
-Contraseña: se valida mediante el teclado matricial.
+🔑 RFID: cada usuario autorizado posee una tarjeta registrada.
 
-Si la tarjeta o la clave son incorrectas, se activa un temporizador de bloqueo.
+🔢 Contraseña: se valida mediante el teclado matricial.
 
-El LED RGB y el buzzer indican los diferentes estados del proceso de autenticación.
+🚫 Si la tarjeta o clave son incorrectas, el sistema activa un temporizador de bloqueo.
 
-📊 Librerías Utilizadas
+💡 LED RGB y Buzzer indican los distintos estados del proceso (éxito, error o bloqueo).
 
-DHT – Lectura del sensor de temperatura y humedad.
+## 📊 Librerías Utilizadas
 
-MFRC522 – Control del lector RFID.
+📘 DHT – Lectura del sensor de temperatura y humedad.
 
-Keypad – Manejo del teclado matricial 4x4.
+📗 MFRC522 – Control del lector RFID.
 
-LiquidCrystal – Visualización en pantalla LCD.
+📙 Keypad – Manejo del teclado matricial 4x4.
 
-Servo – Control del servomotor.
+📒 LiquidCrystal – Visualización en pantalla LCD.
 
-SPI – Comunicación con el módulo RFID.
+📔 Servo – Control del servomotor.
 
-📝 Archivos Relevantes
+🧩 SPI – Comunicación con el módulo RFID.
 
-ConfortTermico_Arq.ino: Código principal del sistema Arduino.
+## 📝 Archivos Relevantes
 
-Doxyfile: Configuración para generar documentación técnica con Doxygen.
+🧾 ConfortTermico_Arq.ino → Código principal del sistema Arduino.
 
-/docs/html: Carpeta que contiene la documentación HTML generada.
+⚙️ Doxyfile → Configuración de Doxygen para generar documentación.
 
-README.md: Documento descriptivo del proyecto.
+📂 /docs/html → Documentación HTML generada automáticamente.
 
-⚠️ Advertencias y Recomendaciones
+📄 README.md → Documento explicativo del proyecto.
 
-Asegurar una conexión GND común entre todos los módulos.
+## ⚠️ Advertencias y Recomendaciones
 
-El ventilador debe alimentarse con fuente externa (12V).
+⚡ Asegurar una conexión GND común entre todos los módulos.
 
-Conectar el relay según las especificaciones NO/NC del módulo.
+🔋 El ventilador requiere una fuente externa de 12V.
 
-Los pines del buzzer y LED RGB deben respetar las configuraciones del código.
+🧷 Conectar el relay según las especificaciones NO/NC del módulo.
 
-Se recomienda verificar la lectura del sensor DHT antes del despliegue final.
+💡 Verificar los pines del buzzer y LED RGB según el código fuente.
+
+✅ Probar la lectura del sensor DHT antes del despliegue final.
 
 
+## 👨‍💻 Autores
 
-👨‍💻 Autores
-
-David Santiago Arias Narváez
-
-Kevin Yesid Castaño Herrera
-
-Julian David Narváez Canchala
-
-Santiago Maje Bonilla
+- 👤 David Santiago Arias Narváez
+- 👤 Kevin Yesid Castaño Herrera
+- 👤 Julian David Narváez Canchala
+- 👤 Santiago Maje Bonilla
