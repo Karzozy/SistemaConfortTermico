@@ -1,0 +1,14 @@
+# Configuración básica para Arduino
+PROJECT_NAME           = "Sistema Confort Térmico"
+PROJECT_BRIEF          = "Sistema de control térmico con RFID y sensores"
+OUTPUT_DIRECTORY       = docs
+INPUT                  = .
+RECURSIVE              = YES
+FILE_PATTERNS          = *.ino *.cpp *.h *.c
+EXTRACT_ALL            = YES
+EXTRACT_PRIVATE        = YES
+EXTRACT_STATIC         = YES
+GENERATE_LATEX         = NO
+GENERATE_HTML          = YES
+HTML_OUTPUT            = html
+EXTENSION_MAPPING = ino=C++
